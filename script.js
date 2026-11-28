@@ -23,6 +23,26 @@ const createPlayer = (name, marker) => {
     return { name, marker };
 }
 
-const playerOne = createPlayer("Player 1", "X");
-const playerTwo = createPlayer("Player 2", "O");
+const gameController = (() => {
+    const playerOne = createPlayer("Player 1", "X");
+    const playerTwo = createPlayer("Player 2", "O");
+    let currentPlayer = playerOne;
+
+    const switchTurn = () => {
+        currentPlayer = currentPlayer === playerOne ? playerTwo : playerOne;
+    };
+
+    const getCurrentPlayer = () => {
+        return currentPlayer;
+    }
+
+    const playRound = (index) => {
+        
+        if (gameboard.placeMarker(index, currentPlayer.marker)) {
+            switchTurn();
+        }
+    }
+
+    return { getCurrentPlayer, playRound };
+})();
 
