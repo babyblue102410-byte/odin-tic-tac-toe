@@ -48,6 +48,13 @@ const gameController = (() => {
                 gameOver = true;
                 return;
             }
+
+            if (checkTie()) {
+                console.log("Cat's Game!")
+                gameOver = true;
+                return;
+            }
+
             switchTurn();
         }
     }
@@ -64,6 +71,12 @@ const gameController = (() => {
         }
 
         return false;
+    }
+
+    const checkTie = () => {
+        const board = gameboard.getCells();
+
+        return !board.includes("");
     }
 
     return { getCurrentPlayer, playRound };
