@@ -101,6 +101,10 @@ const displayController = (() => {
         for (let i = 0; i < board.length; i++) {
             const cell = document.createElement("button");
             cell.textContent = board[i];
+            if (board[i] !== "") {
+                cell.classList.add(board[i].toLowerCase());
+            }
+        
             gameboardDisplay.appendChild(cell);
 
             cell.addEventListener('click', () => {

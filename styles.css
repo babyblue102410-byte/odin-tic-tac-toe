@@ -1,0 +1,109 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    background: radial-gradient(circle, #1e1b4b, #0f172a 70%);
+    color: #67e8f9;
+    font-family: "Courier New", monospace;
+    padding: 20px;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2rem, 6vw, 3rem);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    text-align: center;
+    text-shadow: 0 0 15px #22d3ee;
+}
+
+.game-status {
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+    margin: 0;
+    min-height: 30px;
+    text-shadow: 0 0 10px #22d3ee;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: min(360px, 100%);
+    padding: 15px;
+    border: 2px solid #22d3ee;
+    border-radius: 15px;
+    background-color: #111827;
+    box-shadow: 0 0 25px #22d3ee55;
+}
+
+.game-board button {
+    aspect-ratio: 1;
+    background-color: #1f2937;
+    border: 2px solid #475569;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: clamp(2rem, 10vw, 3.5rem);
+    font-weight: bold;
+    color: #67e8f9;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.game-board button:hover:empty {
+    background-color: #334155;
+    border-color: #22d3ee;
+    box-shadow: 0 0 15px #22d3ee88;
+}
+
+.game-board button.x {
+    color: #22d3ee;
+    text-shadow: 0 0 15px #22d3ee;
+    cursor: default;
+}
+
+.game-board button.o {
+    color: #f472b6;
+    text-shadow: 0 0 15px #f472b6;
+    cursor: default;
+}
+
+.reset-btn {
+    padding: 12px 30px;
+    background-color: #7c3aed;
+    color: white;
+    border: 2px solid #a78bfa;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #7c3aed88;
+    transition: all 0.2s ease;
+}
+
+.reset-btn:hover {
+    background-color: #9333ea;
+    box-shadow: 0 0 25px #a78bfa;
+    transform: translateY(-2px);
+}
+
+.reset-btn:active {
+    transform: scale(0.96);
+}
+
+button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
