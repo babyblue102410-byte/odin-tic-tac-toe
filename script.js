@@ -85,5 +85,52 @@ const gameController = (() => {
         gameOver = false;
     }
 
-    return { getCurrentPlayer, playRound, restartGame };
+    return { getCurrentPlayer, playRound, restartGame, checkWinner, checkTie };
+})();   
+
+const displayController = (() => {
+    const gameboardDisplay = document.querySelector(".game-board");
+    const statusDisplay = document.querySelector(".game-status");
+    const resetButton = document.querySelector(".reset-btn")
+
+    const renderBoard = () => {
+        const board = gameboard.getCells();
+
+        gameboardDisplay.replaceChildren();
+
+        for (let i = 0; i < board.length; i++) {
+            const cell = document.createElement("button");
+            cell.textContent = board[i];
+            gameboardDisplay.appendChild(cell);
+
+            cell.addEventListener('click', () => {
+                gameController.playRound(i);
+                renderBoard();
+                renderStatus();
+            })
+        }
+    }
+
+    const renderStatus = () => {
+        const player = gameController.getCurrentPlayer();
+
+        if (gameController.checkWinner()) {
+            statusDisplay.textContent = `${player.name} wins!`
+        } else if (gameController.checkTie()) {
+            statusDisplay.textContent = "Cat's Game!"
+        } else {
+            statusDisplay.textContent = `${player.name}'s turn (${player.marker})`;
+            }
+        }
+    
+    resetButton.addEventListener('click', () => {
+        gameController.restartGame();
+        renderBoard();
+        renderStatus();
+    })
+
+    return { renderBoard, renderStatus };
 })();
+
+displayController.renderBoard();
+displayController.renderStatus();
