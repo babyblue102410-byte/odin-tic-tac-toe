@@ -79,5 +79,11 @@ const gameController = (() => {
         return !board.includes("");
     }
 
-    return { getCurrentPlayer, playRound };
+    const restartGame = () => {
+        gameboard.resetBoard();
+        currentPlayer = playerOne;
+        gameOver = false;
+    }
+
+    return { getCurrentPlayer, playRound, restartGame };
 })();
